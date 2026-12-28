@@ -1,0 +1,26 @@
+name: Windows x64
+
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Compiler et tester NiftyOpti
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - name: Récupérer les sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compiler et tester sur des entrées isolées
+        shell: pwsh
+        run: ./build.ps1 -Isolated -Stage
+      - name: Vérifier l’archive des sources
+        shell: pwsh
+        run: ./tools/Export-Source.ps1

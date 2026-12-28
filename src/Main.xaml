@@ -1,0 +1,645 @@
+<!-- SPDX-FileCopyrightText: 2026 Nifty Development Business Incorporation -->
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="NiftyOpti" Width="954" Height="556" MinWidth="820" MinHeight="510"
+        Background="#101117" Foreground="#F6F6FE" FontFamily="Segoe UI" FontSize="14"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display" Language="fr-FR">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Hint" Color="#A8ABBD"/>
+    <SolidColorBrush x:Key="Accent" Color="#B4A3FF"/>
+    <SolidColorBrush x:Key="Line" Color="#2B2C38"/>
+    <Style TargetType="ToolTip">
+      <Setter Property="Background" Value="#2C2E3F"/>
+      <Setter Property="Foreground" Value="#F6F6FE"/>
+      <Setter Property="BorderBrush" Value="#4F5268"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="MaxWidth" Value="430"/>
+    </Style>
+    <Style x:Key="Glyph" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="BaseButton" TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#EDEDF7"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Surface" CornerRadius="7" Background="{TemplateBinding Background}"
+                BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}">
+              <Grid>
+                <Border x:Name="Light" Background="White" Opacity="0" CornerRadius="6"/>
+                <Border x:Name="Focus" BorderBrush="#C7BEFF" BorderThickness="1" Opacity="0" CornerRadius="6"/>
+                <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Light" Property="Opacity" Value=".065"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Focus" Property="Opacity" Value=".95"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Light" Property="Opacity" Value=".14"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value=".5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="Button" BasedOn="{StaticResource BaseButton}"/>
+    <Style x:Key="Secondary" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+      <Setter Property="Background" Value="#20212A"/>
+      <Setter Property="BorderBrush" Value="#353642"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Height" Value="40"/>
+      <Setter Property="Padding" Value="15,5"/>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource Secondary}">
+      <Setter Property="Background" Value="#7755EA"/>
+      <Setter Property="BorderBrush" Value="#927BFF"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="Tab" TargetType="RadioButton">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="#ABAFC1"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Grid Background="Transparent">
+              <ContentPresenter VerticalAlignment="Center" Margin="9,0"/>
+              <Border x:Name="Indicator" Height="3" Margin="5,0" CornerRadius="2,2,0,0" VerticalAlignment="Bottom"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="White"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Foreground" Value="#C2B2FF"/>
+                <Setter TargetName="Indicator" Property="Background" Value="#9C83FF"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Filter" TargetType="RadioButton">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Foreground" Value="#AAACBE"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Surface" CornerRadius="6" Background="Transparent" BorderThickness="1" BorderBrush="Transparent">
+              <ContentPresenter VerticalAlignment="Center" Margin="11,0"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="White"/><Setter TargetName="Surface" Property="Background" Value="#282936"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Foreground" Value="#D2C7FF"/>
+                <Setter TargetName="Surface" Property="Background" Value="#393052"/>
+                <Setter TargetName="Surface" Property="BorderBrush" Value="#57487D"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Count" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Opacity" Value=".85"/>
+      <Setter Property="Margin" Value="8,1,0,0"/>
+    </Style>
+    <Style x:Key="CaptionButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+      <Setter Property="Width" Value="45"/>
+      <Setter Property="Height" Value="39"/>
+      <Setter Property="Foreground" Value="#DADCED"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Fill" Background="Transparent">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Fill" Property="Background" Value="#30313A"/></Trigger>
+              <MultiTrigger>
+                <MultiTrigger.Conditions>
+                  <Condition Property="IsMouseOver" Value="True"/><Condition Property="Tag" Value="Close"/>
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Fill" Property="Background" Value="#C43148"/>
+              </MultiTrigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="11"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Grid Background="Transparent">
+              <Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="Vertical">
+                <Track.DecreaseRepeatButton>
+                  <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/>
+                </Track.DecreaseRepeatButton>
+                <Track.IncreaseRepeatButton>
+                  <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/>
+                </Track.IncreaseRepeatButton>
+                <Track.Thumb>
+                  <Thumb MinHeight="24">
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Border x:Name="Handle" CornerRadius="3" Margin="2,3,3,3" Background="#464858"/>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Handle" Property="Background" Value="#72758D"/></Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <DataTemplate x:Key="AppRow">
+      <Border x:Name="Row" Background="#191A22" Height="66" BorderBrush="#292B36" BorderThickness="0,0,0,1">
+        <Grid Margin="0,0,12,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/><ColumnDefinition Width="190"/>
+            <ColumnDefinition Width="134"/><ColumnDefinition Width="92"/><ColumnDefinition Width="44"/>
+          </Grid.ColumnDefinitions>
+          <Button Grid.ColumnSpan="5" Tag="Details" Padding="0" HorizontalContentAlignment="Stretch"
+                  AutomationProperties.Name="{Binding App.Name}" ToolTip="Afficher les détails">
+            <Grid Margin="20,0,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/><ColumnDefinition Width="190"/>
+                <ColumnDefinition Width="134"/><ColumnDefinition Width="92"/><ColumnDefinition Width="44"/>
+              </Grid.ColumnDefinitions>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="36"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Border x:Name="Fallback" CornerRadius="9" Width="34" Height="34" Background="#363348" Visibility="Collapsed">
+                  <TextBlock Text="{Binding Initial}" FontSize="17" VerticalAlignment="Center" HorizontalAlignment="Center"
+                      FontWeight="SemiBold" Foreground="#CCBFFF"/>
+                </Border>
+                <Image Width="32" Height="32" Source="{Binding Icon}" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <StackPanel Grid.Column="1" Margin="14,0,15,0" VerticalAlignment="Center">
+                  <TextBlock FontSize="14" Text="{Binding App.Name}" Foreground="#F8F8FF" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock x:Name="Publisher" FontSize="12" Text="{Binding App.Publisher}" Foreground="{StaticResource Hint}"
+                            TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+                </StackPanel>
+              </Grid>
+              <TextBlock Grid.Column="1" Text="{Binding AdviceLabel}" Foreground="{Binding AdviceColor}" FontSize="13"
+                         VerticalAlignment="Center" ToolTip="{Binding Explanation}"/>
+              <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <Ellipse x:Name="Dot" Fill="#9497A9" Width="7" Height="7"/>
+                <TextBlock x:Name="Status" Margin="8,0,0,0" Text="{Binding App.Status}" FontSize="13"
+                          FontWeight="SemiBold" Foreground="#ADAFBF"/>
+              </StackPanel>
+              <TextBlock Grid.Column="4" Style="{StaticResource Glyph}" FontSize="12" Text="&#xE76C;" Foreground="#898CA3"/>
+            </Grid>
+          </Button>
+          <Button x:Name="Toggle" Grid.Column="3" Tag="Switch" Padding="7" HorizontalAlignment="Center"
+                AutomationProperties.Name="{Binding SwitchLabel}" ToolTip="{Binding SwitchLabel}">
+            <Border x:Name="Rail" Width="40" Height="22" CornerRadius="12" Background="#404350">
+              <Ellipse x:Name="Knob" Width="16" Height="16" Fill="#D0D2DF" HorizontalAlignment="Left" Margin="3,0"/>
+            </Border>
+          </Button>
+          <Button x:Name="Locked" Grid.Column="3" Tag="Details" Visibility="Collapsed"
+              HorizontalAlignment="Center" Padding="13,7" ToolTip="{Binding App.Reason}" AutomationProperties.Name="Voir les détails de cette entrée en lecture seule">
+            <TextBlock Style="{StaticResource Glyph}" Text="&#xE72E;" FontSize="16" Foreground="#989BB1"/>
+          </Button>
+          <Button x:Name="WindowsAction" Grid.Column="3" Tag="Settings" Visibility="Collapsed" Padding="5,8"
+                  Foreground="{StaticResource Accent}" ToolTip="{Binding WindowsLabel}" AutomationProperties.Name="{Binding WindowsLabel}">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="Windows" FontSize="12"/>
+              <TextBlock Style="{StaticResource Glyph}" FontSize="11" Margin="6,1,0,0" Text="&#xE8A7;"/>
+            </StackPanel>
+          </Button>
+        </Grid>
+      </Border>
+      <DataTemplate.Triggers>
+        <Trigger SourceName="Row" Property="IsMouseOver" Value="True"><Setter TargetName="Row" Property="Background" Value="#1C1D2A"/></Trigger>
+        <DataTrigger Binding="{Binding Icon}" Value="{x:Null}"><Setter TargetName="Fallback" Property="Visibility" Value="Visible"/></DataTrigger>
+        <DataTrigger Binding="{Binding Missing}" Value="True"><Setter TargetName="Publisher" Property="Foreground" Value="#F9C184"/></DataTrigger>
+        <DataTrigger Binding="{Binding Active}" Value="True">
+          <Setter TargetName="Dot" Property="Fill" Value="#46DDB0"/>
+          <Setter TargetName="Status" Property="Foreground" Value="#66E3BD"/>
+          <Setter TargetName="Rail" Property="Background" Value="#8968FF"/>
+          <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+          <Setter TargetName="Knob" Property="Fill" Value="White"/>
+        </DataTrigger>
+        <DataTrigger Binding="{Binding Editable}" Value="False">
+          <Setter TargetName="Toggle" Property="Visibility" Value="Collapsed"/>
+          <Setter TargetName="Locked" Property="Visibility" Value="Visible"/>
+        </DataTrigger>
+        <DataTrigger Binding="{Binding WindowsControl}" Value="True">
+          <Setter TargetName="Locked" Property="Visibility" Value="Collapsed"/>
+          <Setter TargetName="WindowsAction" Property="Visibility" Value="Visible"/>
+        </DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+    <DataTemplate x:Key="HomeRow">
+      <Border Padding="8,5,5,5" MinHeight="66">
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <CheckBox x:Name="Pick" VerticalAlignment="Center" Margin="9,0,6,0" Cursor="Hand" Focusable="True"
+                    IsChecked="{Binding Chosen,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                    IsEnabled="{Binding Editable}" Visibility="{Binding PickVisibility}" AutomationProperties.Name="{Binding SwitchLabel}">
+            <CheckBox.Template>
+              <ControlTemplate TargetType="CheckBox">
+                <Border Width="23" Height="23" x:Name="Box" CornerRadius="6" Background="#11121A" BorderBrush="#787795" BorderThickness="1">
+                  <TextBlock Style="{StaticResource Glyph}" x:Name="Check" FontWeight="SemiBold" Foreground="White" FontSize="13" Text="&#xE73E;" Opacity="0"/>
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="IsChecked" Value="True">
+                    <Setter TargetName="Box" Property="Background" Value="#7F5AF0"/>
+                    <Setter TargetName="Check" Property="Opacity" Value="1"/>
+                  </Trigger>
+                  <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="Check" Property="Text" Value="&#xE72E;"/>
+                    <Setter TargetName="Check" Property="Opacity" Value=".6"/>
+                    <Setter TargetName="Box" Property="BorderBrush" Value="Transparent"/>
+                  </Trigger>
+                  <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="White"/></Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </CheckBox.Template>
+          </CheckBox>
+          <Button Grid.Column="1" Tag="Details" HorizontalContentAlignment="Stretch" Padding="12,7" ToolTip="{Binding Explanation}">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="46"/><ColumnDefinition/><ColumnDefinition Width="146"/><ColumnDefinition Width="21"/></Grid.ColumnDefinitions>
+              <Border x:Name="DefaultIcon" Width="33" Height="33" Background="#393451" CornerRadius="9" HorizontalAlignment="Left" Visibility="Collapsed">
+                <TextBlock Text="{Binding Initial}" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#C9BDFF"/>
+              </Border>
+              <Image HorizontalAlignment="Left" Width="32" Height="32" Source="{Binding Icon}" RenderOptions.BitmapScalingMode="HighQuality"/>
+              <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="3,0,18,0">
+                <TextBlock Text="{Binding App.Name}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Explanation}" Visibility="{Binding PickVisibility}" Foreground="#B7BBCE" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="18"/>
+              </StackPanel>
+              <TextBlock Grid.Column="2" Text="{Binding AdviceLabel}" Foreground="{Binding AdviceColor}" FontSize="13"
+                         VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,16,0"/>
+              <TextBlock Grid.Column="3" Style="{StaticResource Glyph}" Text="&#xE76C;" Foreground="#A1A3B8" FontSize="12"/>
+            </Grid>
+          </Button>
+        </Grid>
+      </Border>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding Icon}" Value="{x:Null}"><Setter TargetName="DefaultIcon" Property="Visibility" Value="Visible"/></DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+    <DataTemplate x:Key="HistoryRow">
+      <Border Background="#191A22" MinHeight="76" BorderBrush="#292B36" BorderThickness="0,0,0,1" Padding="20,10,29,10">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/><ColumnDefinition Width="204"/><ColumnDefinition Width="135"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+            <TextBlock FontWeight="SemiBold" Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Foreground="{StaticResource Hint}" Text="{Binding Operation}" Margin="0,3,0,0" FontSize="13"/>
+            <TextBlock Text="{Binding Context}" Margin="0,3,0,0" TextWrapping="Wrap" Foreground="#B4A7E8" FontSize="12"/>
+          </StackPanel>
+          <TextBlock Grid.Column="1" Text="{Binding When}" FontSize="13" Foreground="#BEC1D3" VerticalAlignment="Center"/>
+          <TextBlock x:Name="Past" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center" Text="Archivé"
+                     Foreground="{StaticResource Hint}" FontSize="13" ToolTip="Seule la dernière modification encore en vigueur peut être annulée."/>
+          <Button x:Name="Undo" Grid.Column="2" Tag="Undo" Visibility="Collapsed" Height="34" Style="{StaticResource Secondary}">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Style="{StaticResource Glyph}" FontSize="14" Text="&#xE7A7;"/>
+              <TextBlock Margin="8,0,0,0" FontSize="13" Text="Annuler"/>
+            </StackPanel>
+          </Button>
+        </Grid>
+      </Border>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding CanUndo}" Value="True">
+          <Setter TargetName="Undo" Property="Visibility" Value="Visible"/>
+          <Setter TargetName="Past" Property="Visibility" Value="Collapsed"/>
+        </DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+  </Window.Resources>
+  <Grid Name="Root" Background="#101117">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="60"/><RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <Border BorderBrush="#2A2B37" BorderThickness="0,0,0,1" Background="#15161E">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" Margin="28,0,29,0" VerticalAlignment="Center">
+          <ContentControl Name="Logo" Width="40" Height="40" AutomationProperties.Name="NiftyOpti"/>
+          <StackPanel Margin="10,0,0,1" VerticalAlignment="Center">
+            <TextBlock Name="Brand" FontWeight="Bold" FontSize="19"><Run Text="Nifty"/><Run Text="Opti" Foreground="#BDABFF"/></TextBlock>
+            <TextBlock Name="Suite" Text="Nifty Suite" Foreground="#ACAFC5" FontSize="11" Margin="0,-1,0,0"/>
+          </StackPanel>
+          <Border Width="1" Height="24" Background="#363744" Margin="27,0,0,0"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Name="Tabs" Orientation="Horizontal" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+          <RadioButton Name="HomeTab" GroupName="Page" Style="{StaticResource Tab}" Margin="0,0,18,0" IsChecked="True" Content="Accueil"/>
+          <RadioButton Name="StartupTab" GroupName="Page" Style="{StaticResource Tab}" Content="Mode avancé"/>
+          <RadioButton Name="HistoryTab" GroupName="Page" Style="{StaticResource Tab}" Margin="18,0,0,0" Content="Historique"/>
+        </StackPanel>
+        <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,5,0" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+          <Button Name="Help" Tag="Help" ToolTip="Aide et raccourcis (F1)" AutomationProperties.Name="Aide">
+            <TextBlock Style="{StaticResource Glyph}" Foreground="#BBBDCE" Text="&#xE9CE;" FontSize="18"/>
+          </Button>
+          <Border Width="1" Height="20" Background="#363744" Margin="12,0"/>
+          <Button Style="{StaticResource CaptionButton}" Tag="Min" ToolTip="Réduire" AutomationProperties.Name="Réduire">
+            <TextBlock Style="{StaticResource Glyph}" Text="&#xE921;" FontSize="11"/>
+          </Button>
+          <Button Name="Max" Style="{StaticResource CaptionButton}" Tag="Max" ToolTip="Agrandir" AutomationProperties.Name="Agrandir ou restaurer">
+            <TextBlock Style="{StaticResource Glyph}" Name="MaxGlyph" Text="&#xE922;" FontSize="11"/>
+          </Button>
+          <Button Style="{StaticResource CaptionButton}" Tag="Close" ToolTip="Fermer" AutomationProperties.Name="Fermer">
+            <TextBlock Style="{StaticResource Glyph}" Text="&#xE8BB;" FontSize="11"/>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Name="Page" Grid.Row="1" Margin="28,24,28,0" MaxWidth="1260">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="50"/>
+      </Grid.RowDefinitions>
+      <Grid Margin="0,0,0,18">
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+          <Image Name="Artwork" Visibility="Collapsed" Stretch="Uniform" MaxHeight="86" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+          <TextBlock FontSize="24" Name="Heading" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <TextBlock Name="HistoryStatus" Foreground="{StaticResource Hint}" FontSize="13" Margin="0,6,0,0"
+                     TextTrimming="CharacterEllipsis" Visibility="Collapsed"/>
+          <StackPanel Name="HomeSummary" Orientation="Horizontal" Margin="0,5,0,0">
+            <Button Name="SummaryLink" Tag="Report" Padding="0,3" ToolTip="Détails de l’analyse" Foreground="{StaticResource Hint}">
+              <TextBlock FontSize="14" Name="Subtitle"/>
+            </Button>
+            <Button Tag="Refresh" Padding="8,4" Margin="3,0,0,0" ToolTip="Actualiser (F5)" AutomationProperties.Name="Actualiser">
+              <TextBlock Text="&#xE72C;" Style="{StaticResource Glyph}" Foreground="#B3B7CE" FontSize="14"/>
+            </Button>
+            <Button Name="SeeAll" Tag="SeeAll" Visibility="Collapsed" Padding="6,3" Foreground="{StaticResource Accent}"
+                    ToolTip="Voir les entrées activées et désactivées en mode avancé">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock FontSize="13" Text="Voir tout"/>
+                <TextBlock Style="{StaticResource Glyph}" FontSize="11" Margin="6,1,0,0" Text="&#xE72A;"/>
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </StackPanel>
+        <Button Grid.Column="1" Tag="RestoreInitial" Name="RestoreInitial" Visibility="Collapsed" Height="42"
+                VerticalAlignment="Center" Style="{StaticResource Secondary}" ToolTip="Prévisualiser le retour aux réglages de démarrage d’origine">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Style="{StaticResource Glyph}" Foreground="{StaticResource Accent}" Text="&#xE777;" FontSize="15" Margin="0,0,9,0"/>
+            <TextBlock Text="Revenir à l’état initial" VerticalAlignment="Center"/>
+          </StackPanel>
+        </Button>
+        <StackPanel Name="StartActions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Tag="Manual" Name="Manual" Style="{StaticResource Secondary}" Height="42" Content="Choisir une par une"/>
+          <Button Tag="Optimize" Name="Optimize" Style="{StaticResource Primary}" Height="42" Margin="10,0,0,0" Content="Optimiser mon PC"/>
+        </StackPanel>
+      </Grid>
+      <Grid Grid.Row="1" Name="SearchBar" VerticalAlignment="Center" Margin="0,0,0,16">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/><ColumnDefinition Width="*" MinWidth="16"/><ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Border Name="FilterBox" Height="42" Background="#191A22" BorderBrush="#2B2C37" BorderThickness="1" CornerRadius="9" Padding="3">
+          <StackPanel Orientation="Horizontal">
+            <RadioButton GroupName="Filter" Name="All" Style="{StaticResource Filter}" IsChecked="True">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Toutes"/><TextBlock Name="TotalCount" Style="{StaticResource Count}"/>
+              </StackPanel>
+            </RadioButton>
+            <RadioButton GroupName="Filter" Name="On" Style="{StaticResource Filter}" Margin="2,0">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Activées"/><TextBlock Name="OnCount" Style="{StaticResource Count}"/>
+              </StackPanel>
+            </RadioButton>
+            <RadioButton GroupName="Filter" Name="Off" Style="{StaticResource Filter}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Désactivées"/><TextBlock Name="OffCount" Style="{StaticResource Count}"/>
+              </StackPanel>
+            </RadioButton>
+            <RadioButton GroupName="Filter" Name="Review" Style="{StaticResource Filter}" Margin="2,0,0,0"
+                         ToolTip="Identités à confirmer, cibles absentes et alertes de Defender">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="À examiner"/><TextBlock Name="ReviewCount" Style="{StaticResource Count}"/>
+              </StackPanel>
+            </RadioButton>
+          </StackPanel>
+        </Border>
+        <TextBlock Name="HistoryCount" FontSize="17" VerticalAlignment="Center" FontWeight="SemiBold" Visibility="Collapsed"/>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+          <Border Name="SearchBox" Width="247" Height="40" Background="#191A22" CornerRadius="8" BorderThickness="1">
+            <Border.Style>
+              <Style TargetType="Border">
+                <Setter Property="BorderBrush" Value="#343542"/>
+                <Style.Triggers>
+                  <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="#947AFF"/></Trigger>
+                </Style.Triggers>
+              </Style>
+            </Border.Style>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition/><ColumnDefinition Width="30"/></Grid.ColumnDefinitions>
+              <TextBlock Style="{StaticResource Glyph}" Foreground="{StaticResource Hint}" Text="&#xE721;" FontSize="15"/>
+              <TextBlock Name="Placeholder" Grid.Column="1" Text="Rechercher" FontSize="13" VerticalAlignment="Center"
+                         IsHitTestVisible="False" Foreground="#979BB2"/>
+              <TextBox Name="Query" Grid.Column="1" FontSize="13" BorderThickness="0" Foreground="White" Background="Transparent"
+                   VerticalContentAlignment="Center" Padding="0" CaretBrush="#C8BFFF" MaxLength="200" ToolTip="Rechercher (Ctrl+F)"
+                   AutomationProperties.Name="Rechercher une application"/>
+              <Button Grid.Column="2" Tag="Clear" Name="Clear" Width="23" Height="25" Padding="0" Margin="0,0,4,0"
+                      ToolTip="Effacer" Visibility="Collapsed" AutomationProperties.Name="Effacer">
+                <TextBlock Style="{StaticResource Glyph}" Text="&#xE8BB;" FontSize="10"/>
+              </Button>
+            </Grid>
+          </Border>
+          <Button Name="Refresh" Tag="Refresh" Style="{StaticResource Secondary}" Width="40" Padding="0" Margin="10,0,0,0"
+                  ToolTip="Actualiser (F5)" AutomationProperties.Name="Actualiser">
+            <TextBlock Style="{StaticResource Glyph}" Text="&#xE72C;" FontSize="16"/>
+          </Button>
+        </StackPanel>
+      </Grid>
+      <Border Grid.Row="2" Name="AdvancedList" CornerRadius="12" Background="#191A22" BorderThickness="1" BorderBrush="#30313E" Padding="0,0,0,8">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="44"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <Border Background="#1F202B" CornerRadius="11,11,0,0" BorderBrush="#30313D" BorderThickness="0,0,0,1">
+            <Grid TextElement.FontSize="13" TextElement.FontWeight="SemiBold" TextElement.Foreground="#ADB0C6">
+              <Grid Name="AppHeader" Margin="10,0,29,0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/><ColumnDefinition Width="190"/>
+                  <ColumnDefinition Width="134"/><ColumnDefinition Width="92"/><ColumnDefinition Width="44"/>
+                </Grid.ColumnDefinitions>
+                <Button Tag="ByName" HorizontalAlignment="Left" Foreground="{StaticResource Hint}" ToolTip="Trier par nom">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Application"/>
+                    <TextBlock Name="NameArrow" Style="{StaticResource Glyph}" FontSize="11" Margin="7,0,0,0"/>
+                  </StackPanel>
+                </Button>
+                <TextBlock Text="Conseil" Grid.Column="1" VerticalAlignment="Center"/>
+                <Button Grid.Column="2" Tag="ByStatus" Foreground="{StaticResource Hint}" HorizontalAlignment="Left" Margin="-10,0,0,0" ToolTip="Trier par état">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="État"/>
+                    <TextBlock Name="StateArrow" Style="{StaticResource Glyph}" FontSize="11" Margin="7,0,0,0"/>
+                  </StackPanel>
+                </Button>
+                <TextBlock Text="Démarrage" Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+              </Grid>
+              <Grid Name="HistoryHeader" Margin="20,0,46,0" Visibility="Collapsed">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="204"/><ColumnDefinition Width="135"/></Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center" Text="Application et modification"/>
+                <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="Date et heure"/>
+                <TextBlock Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center" Text="Action"/>
+              </Grid>
+            </Grid>
+          </Border>
+          <ScrollViewer Grid.Row="1" Name="Scroll" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <ItemsControl Name="Rows" Focusable="False" ItemTemplate="{StaticResource AppRow}"/>
+          </ScrollViewer>
+          <StackPanel Grid.Row="1" Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Name="EmptyIcon" Style="{StaticResource Glyph}" Foreground="{StaticResource Accent}" FontSize="25" Text="&#xE895;"/>
+            <TextBlock Name="EmptyTitle" Text="Lecture des applications…" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+            <TextBlock Name="EmptyHint" Foreground="{StaticResource Hint}" HorizontalAlignment="Center" TextWrapping="Wrap" FontSize="13" Margin="0,6,0,0"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Grid Grid.Row="2" Name="Home">
+        <Grid.RowDefinitions>
+          <RowDefinition/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Border CornerRadius="12" Background="#191A22" BorderBrush="#30313E" BorderThickness="1" Padding="0,3">
+          <Grid>
+            <ScrollViewer Name="HomeScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+              <ItemsControl Name="HomeRows" ItemTemplate="{StaticResource HomeRow}"/>
+            </ScrollViewer>
+            <TextBlock Name="HomeEmpty" Foreground="#ADAFC2" VerticalAlignment="Center" HorizontalAlignment="Center" Text="Lecture des applications…"/>
+          </Grid>
+        </Border>
+        <Grid Name="ReviewActions" Grid.Row="1" Margin="0,16,0,0" Visibility="Collapsed">
+          <TextBlock Name="ChosenCount" VerticalAlignment="Center" FontWeight="SemiBold"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Tag="Back" Style="{StaticResource Secondary}" Content="Retour"/>
+            <Button Name="ApplyPicked" Tag="ApplyPicked" Style="{StaticResource Primary}" Content="Vérifier la sélection" Margin="10,0,0,0"/>
+          </StackPanel>
+        </Grid>
+      </Grid>
+      <Grid Grid.Row="3">
+        <Button Name="Protection" Tag="Protection" HorizontalAlignment="Left" VerticalAlignment="Center" Foreground="#B2B4C9" Padding="3,7">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="&#xEA18;" Name="DefenderGlyph" Style="{StaticResource Glyph}" Foreground="#9686DF" Margin="0,0,8,0"/>
+            <TextBlock FontSize="12" Name="DefenderText"/>
+          </StackPanel>
+        </Button>
+        <Button Tag="Report" Name="Report" HorizontalAlignment="Left" VerticalAlignment="Center" Padding="3,7"
+                ToolTip="Détails de l’analyse" Foreground="{StaticResource Hint}" FontSize="12">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Style="{StaticResource Glyph}" Name="ReportIcon" FontSize="14" Margin="0,0,8,0"/>
+            <TextBlock Name="ReportText"/>
+          </StackPanel>
+        </Button>
+        <Button Tag="Updates" Name="UpdateButton" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="6,7" Foreground="{StaticResource Accent}"
+                FontSize="13" Content="Mises à jour"/>
+        <Button Tag="Help" Name="CreditsLink" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="5,7"
+                Foreground="#A7ABBE" FontSize="12" Content="Développé par NDB avec l’aide de l’IA" ToolTip="À propos de cette application"/>
+        <Button Tag="Library" Name="LibraryLink" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="6,7"
+                Foreground="{StaticResource Accent}" FontSize="13" Content="Base de connaissances" ToolTip="Chercher parmi toutes les fiches du catalogue local"/>
+        <Button Tag="Settings" Name="SettingsLink" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="6,7" Foreground="{StaticResource Accent}"
+                FontSize="13" ToolTip="Ouvrir les paramètres des applications au démarrage">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Paramètres de démarrage Windows"/>
+            <TextBlock Style="{StaticResource Glyph}" Margin="8,1,0,0" FontSize="13" Text="&#xE8A7;"/>
+          </StackPanel>
+        </Button>
+      </Grid>
+    </Grid>
+    <Border Grid.Row="1" Name="Overlay" Background="#AC070813" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
+      <Border Name="DialogCard" Background="#20212D" CornerRadius="16" BorderBrush="#424456" BorderThickness="1" Padding="26" Width="490"
+              Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <TextBlock Name="DialogTitle" TextWrapping="Wrap" FontSize="21" FontWeight="SemiBold"/>
+          <Grid Grid.Row="1" Name="LibraryView" Visibility="Collapsed" Margin="0,10,0,14" MaxHeight="540">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/>
+            </Grid.RowDefinitions>
+            <TextBlock FontSize="13" Foreground="#B6BAD1" TextWrapping="Wrap" Text="Catalogue local, y compris les logiciels absents de ce PC."/>
+            <Grid Grid.Row="1" Margin="0,14">
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <Border Background="#151620" BorderBrush="#46485D" BorderThickness="1" CornerRadius="7" Height="38">
+                <Grid Margin="10,0">
+                  <TextBlock Name="LibraryHint" Text="Nom, fichier ou catégorie" FontSize="13" Foreground="#9C9FB7"
+                             IsHitTestVisible="False" VerticalAlignment="Center"/>
+                  <TextBox Name="LibraryQuery" Padding="0" BorderThickness="0" Background="Transparent" Foreground="White"
+                           VerticalContentAlignment="Center" CaretBrush="#C8BFFF" MaxLength="120" AutomationProperties.Name="Rechercher dans le catalogue"/>
+                </Grid>
+              </Border>
+              <TextBlock Name="LibraryCount" Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center"
+                         Foreground="{StaticResource Accent}" FontSize="13"/>
+            </Grid>
+            <ScrollViewer Grid.Row="2" Name="LibraryScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+              <ItemsControl Name="Products">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border Background="#171821" CornerRadius="9" Padding="14,12" Margin="0,0,6,9">
+                      <StackPanel>
+                        <DockPanel>
+                          <Button DockPanel.Dock="Right" Content="Source ↗" Tag="ProductSource" ToolTip="{Binding SourceUrl}"
+                                  FontSize="12" Foreground="{StaticResource Accent}" Padding="4,2"/>
+                          <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                        </DockPanel>
+                        <TextBlock Text="{Binding Guidance}" Foreground="#C5B9FD" Margin="0,4,0,0" FontSize="12" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Summary}" Foreground="#DBDCE8" TextWrapping="Wrap" FontSize="13" Margin="0,7,0,0" LineHeight="19"/>
+                        <TextBlock Text="{Binding Target}" Foreground="#A7AAC1" Margin="0,6,0,0" FontSize="12" TextWrapping="Wrap"/>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+            <TextBlock Name="NoProducts" Grid.Row="2" Foreground="#C6C9D9" Text="Aucune fiche pour cette recherche." Margin="0,24" HorizontalAlignment="Center"/>
+          </Grid>
+          <ScrollViewer Grid.Row="1" Margin="0,16,0,20" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Name="DialogScroll">
+            <StackPanel>
+              <Border Name="Identity" CornerRadius="9" Padding="14" Background="#171821" Margin="0,0,0,16">
+                <StackPanel>
+                  <TextBlock Name="DialogApp" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                  <TextBlock Name="DialogSub" Margin="0,4,0,0" Foreground="#C3C5D8" TextWrapping="Wrap" FontSize="13"/>
+                  <TextBox Name="DialogPath" BorderThickness="0" Background="Transparent" Padding="0" Foreground="#AAAEC6" FontSize="12"
+                           TextWrapping="Wrap" IsReadOnly="True" Margin="0,7,0,0" AutomationProperties.Name="Chemin du fichier"/>
+                </StackPanel>
+              </Border>
+              <TextBlock Name="DialogText" Foreground="#CED0E0" TextWrapping="Wrap" LineHeight="22"/>
+              <WrapPanel Name="Links" Margin="-7,9,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+          </ScrollViewer>
+          <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Tag="Dismiss" Name="Dismiss" Style="{StaticResource Secondary}" MinWidth="94" Content="Annuler"/>
+            <Button Tag="Confirm" Name="Confirm" Style="{StaticResource Primary}" MinWidth="100" Margin="10,0,0,0"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Border>
+    <Border Name="Notice" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="20,20,20,43"
+            Padding="15,8,8,8" CornerRadius="10" Background="#2C3042" BorderBrush="#525771" BorderThickness="1" Visibility="Collapsed">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Style="{StaticResource Glyph}" Text="&#xE73E;" Foreground="#67E2C2" Margin="0,0,10,0"/>
+        <TextBlock Name="NoticeText" MaxWidth="470" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+        <Button Tag="GoHistory" Content="Historique" Foreground="#C2B2FF" Margin="12,0,0,0"/>
+        <Button Tag="Hide" ToolTip="Fermer" AutomationProperties.Name="Fermer la notification">
+          <TextBlock Style="{StaticResource Glyph}" Text="&#xE8BB;" FontSize="11"/>
+        </Button>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

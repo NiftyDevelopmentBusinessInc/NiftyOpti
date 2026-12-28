@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Nifty Development Business Incorporation -->
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<knowledge version="1">
+  <!-- Les conseils portent sur l’ouverture de session. Les cinq autorisations de proposition automatique restent séparées dans Catalog.cs. -->
+  <product name="1Password" file="1Password.exe" signer="AgileBits Inc.|1Password Inc." category="Sécurité" advice="Keep" source="https://1password.com/downloads/windows">
+    Conserve le gestionnaire si tes connexions ou l’intégration au navigateur en dépendent.
+  </product>
+  <product name="Adobe Creative Cloud" file="Creative Cloud.exe" signer="Adobe Inc.|Adobe Systems Incorporated" category="Création" advice="Choose" source="https://www.adobe.com/creativecloud/desktop-app.html">
+    Ce gestionnaire donne accès aux outils Adobe. Une ouverture tardive peut différer des notifications ou des mises à jour.
+  </product>
+  <product name="AMD Software" file="RadeonSoftware.exe" signer="Advanced Micro Devices, Inc." category="Matériel" advice="Keep" source="https://www.amd.com/en/products/software/adrenalin.html">
+    L’interface propose les fonctions et profils graphiques AMD. Vérifie tes réglages avant toute modification.
+  </product>
+  <product name="AnyDesk" file="AnyDesk.exe" signer="AnyDesk Software GmbH|philandro Software GmbH" category="Accès distant" advice="Choose" source="https://anydesk.com/">
+    Ce logiciel permet une assistance à distance. Si tu ne l’as pas demandé, vérifie son origine avant de l’utiliser.
+  </product>
+  <product name="Assistant Opera" file="browser_assistant.exe" signer="Opera Norway AS" category="Web" advice="Choose" source="https://forums.opera.com/topic/89832/browser-assistant-what-is-that/8">
+    Composant d’accompagnement du navigateur Opera. Vérifie que tu utilises ses fonctions en arrière-plan avant de le conserver.
+  </product>
+  <product name="Audacity" file="Audacity.exe" signer="MuseCY SM Ltd|MuseCY SM Ltd." category="Création" advice="Choose" source="https://www.audacityteam.org/">
+    Cet éditeur audio peut généralement attendre que tu prépares un enregistrement.
+  </product>
+  <product name="Battle.net" file="Battle.net.exe" signer="Blizzard Entertainment, Inc." category="Jeux" advice="Choose" source="https://download.battle.net/en-us/desktop">
+    Tu peux ouvrir ce lanceur pour jouer. Les téléchargements et le chat pourront attendre.
+  </product>
+  <product name="BitTorrent" file="BitTorrent.exe" signer="RainCo HK Limited|BitTorrent Inc." category="Transferts" advice="Choose" source="https://www.bittorrent.com/products/win/classic-free/">
+    Ce client de partage reprend tes transferts. Désactive son lancement si les téléchargements peuvent attendre.
+  </product>
+  <product name="Bitwarden" file="Bitwarden.exe" signer="Bitwarden Inc.|Bitwarden, Inc." category="Sécurité" advice="Keep" source="https://bitwarden.com/download/">
+    Ce coffre de mots de passe peut être utile dès la connexion. Vérifie tes besoins de déverrouillage.
+  </product>
+  <product name="Blender" file="blender.exe" signer="Blender Foundation" category="Création" advice="Choose" source="https://www.blender.org/download/">
+    Ce logiciel de création 3D peut attendre l’ouverture d’un projet. Vérifie si un rendu doit démarrer automatiquement.
+  </product>
+  <product name="Brave" file="brave.exe" signer="Brave Software, Inc." category="Web" advice="Choose" source="https://brave.com/">
+    Tu peux ouvrir Brave à la demande si tu n’attends pas de notifications du navigateur.
+  </product>
+  <product name="Contrôleur audio Stream Deck" file="ElgatoAudioControlServerWatcher.exe" signer="Corsair Memory, Inc." category="Périphériques" advice="Choose" source="https://help.elgato.com/hc/en-us/articles/10568396413965-Elgato-Stream-Deck-Volume-Controller-Plugin">
+    Le module audio permet à Stream Deck de régler le volume des applications. Garde-le si tu utilises ces commandes.
+  </product>
+  <product name="Corsair iCUE" file="iCUE.exe" signer="Corsair Memory, Inc.|Corsair Memory Inc." category="Périphériques" advice="Keep" source="https://www.corsair.com/us/en/s/icue">
+    Des profils de refroidissement et d’éclairage peuvent dépendre de ce logiciel. Vérifie tes réglages matériels.
+  </product>
+  <product name="Discord" file="Update.exe" signer="Discord Inc." category="Communication" advice="Choose" suffix="\Discord\Update.exe" source="https://support.discord.com/hc/en-us/articles/211339918-How-do-I-disable-auto-start-on-launch">
+    Cette entrée ouvre Discord via son programme de mise à jour. Les notifications sur PC attendront l’ouverture de Discord.
+  </product>
+  <product name="Docker Desktop" file="Docker Desktop.exe" signer="Docker Inc|Docker Inc." category="Développement" advice="Choose" source="https://www.docker.com/products/docker-desktop/">
+    Les projets utilisant des conteneurs locaux peuvent nécessiter que Docker soit déjà lancé.
+  </product>
+  <product name="Dropbox" file="Dropbox.exe" signer="Dropbox, Inc." category="Synchronisation" advice="Keep" source="https://www.dropbox.com/desktop">
+    Le démarrage permet de synchroniser tes fichiers. Un lancement manuel peut laisser des modifications en attente.
+  </product>
+  <product name="EA app" file="EALauncher.exe" signer="Electronic Arts, Inc." category="Jeux" advice="Choose" source="https://help.ea.com/en/articles/platforms/download-and-play-ea-app-games/">
+    Le lanceur EA donne accès à ta bibliothèque. Tu peux l’ouvrir avec un jeu. Certains téléchargements peuvent être retardés.
+  </product>
+  <product name="Epic Games Launcher" file="EpicGamesLauncher.exe" signer="Epic Games, Inc.|Epic Games Inc." category="Jeux" advice="Choose" source="https://www.epicgames.com/help/c-32735058/c-36403860/a17902633?lang=en-US">
+    Le lanceur ouvre ta bibliothèque Epic Games. Tu peux le lancer en jouant, ce qui peut décaler les mises à jour.
+  </product>
+  <product name="Everything" file="Everything.exe" signer="voidtools|David Carpenter" category="Utilitaires" advice="Choose" source="https://www.voidtools.com/">
+    L’outil de recherche peut être ouvert à la demande si tu n’utilises pas son raccourci global.
+  </product>
+  <product name="Figma" file="Figma.exe" signer="Figma, Inc." category="Création" advice="Choose" source="https://www.figma.com/downloads/">
+    Tu peux ouvrir cet outil de conception au début de ta session de travail.
+  </product>
+  <product name="Firefox" file="firefox.exe" signer="Mozilla Corporation" category="Web" advice="Choose" source="https://www.firefox.com/">
+    Ce navigateur peut s’ouvrir avec ta session. Tu peux aussi l’ouvrir quand tu commences à naviguer.
+  </product>
+  <product name="GitHub Desktop" file="GitHubDesktop.exe" signer="GitHub, Inc." category="Développement" advice="Choose" source="https://desktop.github.com/">
+    Le client Git peut être ouvert quand tu travailles sur tes dépôts.
+  </product>
+  <product name="GOG Galaxy" file="GalaxyClient.exe" signer="GOG sp. z o.o|GOG sp. z o.o." category="Jeux" advice="Choose" source="https://www.gog.com/galaxy">
+    GOG Galaxy regroupe tes jeux. Tu peux l’ouvrir à la demande si les téléchargements et le chat peuvent attendre.
+  </product>
+  <product name="Google Chrome" file="chrome.exe" signer="Google LLC|Google Inc." category="Web" advice="Choose" source="https://www.google.com/chrome/">
+    Le navigateur peut rester en arrière-plan pour certaines applications. Un lancement manuel peut retarder leurs notifications.
+  </product>
+  <product name="Google Drive" file="GoogleDriveFS.exe" signer="Google LLC" category="Synchronisation" advice="Keep" source="https://www.google.com/drive/download/">
+    Garde Drive si tes fichiers doivent être disponibles et synchronisés dès la connexion.
+  </product>
+  <product name="Greenshot" file="Greenshot.exe" signer="Greenshot" category="Utilitaires" advice="Choose" source="https://getgreenshot.org/">
+    Garde cet outil si tu comptes sur ses raccourcis pour tes captures d’écran.
+  </product>
+  <product name="iCloud Drive" file="iCloudDrive.exe" signer="Apple Inc." category="Synchronisation" advice="Keep" source="https://support.apple.com/icloud">
+    Une ouverture tardive peut retarder la synchronisation de tes documents entre ton PC et tes appareils Apple.
+  </product>
+  <product name="Logitech Download Assistant" file="logi_download_assistant.exe" signer="Logitech Inc.|Logitech, Inc." category="Périphériques" advice="Choose" source="https://support.logi.com/hc/en-za/articles/29870482393239-Logitech-Download-Assistant-2-0-Requirements-and-Installation">
+    L’assistant Logitech propose des logiciels pour les périphériques compatibles. Vérifie si tu en as encore besoin.
+  </product>
+  <product name="Logitech G HUB" file="lghub.exe" signer="Logitech Inc.|Logitech, Inc." category="Périphériques" advice="Choose" source="https://www.logitechg.com/en-us/innovation/g-hub.html">
+    Certains profils de souris, raccourcis et éclairages peuvent dépendre de G HUB.
+  </product>
+  <product name="Medal" file="Medal.exe" signer="Medal B.V." category="Jeux" advice="Choose" source="https://medal.tv/">
+    Si l’application est fermée, tu risques de manquer les premières captures de ta partie.
+  </product>
+  <product name="MEGA" file="MEGAsync.exe" signer="Mega Limited|MEGA Privacy (HK) Limited" category="Synchronisation" advice="Keep" source="https://github.com/meganz/MEGAsync">
+    Ce client synchronise des dossiers. Tes transferts peuvent attendre sa prochaine ouverture.
+  </product>
+  <product name="Melty" file="Melty.exe" signer="David Miller" category="Jeux" advice="Choose" source="https://melty.gg/about">
+    Melty donne accès à des créations et des modifications de jeux. Ouvre-le à la demande si tu ne l’utilises pas à chaque session.
+  </product>
+  <product name="Microsoft Edge" file="msedge.exe" signer="Microsoft Corporation" category="Web" advice="Choose" source="https://support.microsoft.com/en-us/edge/get-help-with-startup-boost">
+    Edge peut précharger le navigateur en arrière-plan. En désactivant cette entrée, sa première ouverture peut être plus lente.
+  </product>
+  <product name="Microsoft Outlook" file="OUTLOOK.EXE" signer="Microsoft Corporation" category="Communication" advice="Choose" source="https://www.microsoft.com/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook">
+    Lancer Outlook manuellement peut retarder les notifications de courriels et les rappels de calendrier.
+  </product>
+  <product name="MSI Afterburner" file="MSIAfterburner.exe" signer="MICRO-STAR INTERNATIONAL CO., LTD." category="Matériel" advice="Keep" source="https://www.msi.com/Landing/afterburner/graphics-cards">
+    Ce logiciel peut gérer la ventilation et des profils graphiques. Conserve-le si tu en dépends.
+  </product>
+  <product name="Mullvad VPN" file="Mullvad VPN.exe" signer="Mullvad VPN AB" category="Réseau" advice="Keep" source="https://mullvad.net/en/download/vpn/windows">
+    Garde ce client si tu dépends du VPN dès la connexion.
+  </product>
+  <product name="Nextcloud" file="nextcloud.exe" signer="Nextcloud GmbH" category="Synchronisation" advice="Keep" source="https://nextcloud.com/install/">
+    Le client maintient tes dossiers en phase avec le serveur. Son démarrage peut être important pour ton travail.
+  </product>
+  <product name="NordVPN" file="NordVPN.exe" signer="Nord Security|NordVPN S.A.|NordVPN s.a." category="Réseau" advice="Keep" source="https://nordvpn.com/download/windows/">
+    Vérifie la connexion automatique du VPN avant de changer ce démarrage.
+  </product>
+  <product name="Notion" file="Notion.exe" signer="Notion Labs, Inc." category="Productivité" advice="Choose" source="https://www.notion.com/desktop">
+    Tu peux ouvrir cet espace de travail au besoin si tes notifications peuvent attendre.
+  </product>
+  <product name="NVIDIA App" file="NVIDIA app.exe" signer="NVIDIA Corporation" category="Matériel" advice="Choose" source="https://www.nvidia.com/en-us/software/nvidia-app/">
+    Cette interface accompagne ta carte graphique. Vérifie tes besoins de capture et de suivi des mises à jour.
+  </product>
+  <product name="NZXT CAM" file="NZXT CAM.exe" signer="NZXT, Inc." category="Matériel" advice="Keep" source="https://support.nzxt.com/hc/en-us/articles/4411717735067-Controlling-your-PC-fans-in-CAM">
+    NZXT CAM peut gérer la ventilation et l’éclairage. Garde-le si tes profils de refroidissement en dépendent.
+  </product>
+  <product name="OBS Studio" file="obs64.exe" signer="OBS Project|Hugh Bailey" category="Création" advice="Choose" source="https://obsproject.com/">
+    OBS permet de filmer l’écran ou de diffuser en direct. Vérifie si une capture doit commencer dès la connexion.
+  </product>
+  <product name="Obsidian" file="Obsidian.exe" signer="Dynalist Inc." category="Productivité" advice="Choose" source="https://obsidian.md/">
+    Cet outil de prise de notes peut attendre le début de ton travail. La synchronisation peut être retardée.
+  </product>
+  <product name="OneDrive" file="OneDrive.exe" signer="Microsoft Corporation" category="Synchronisation" advice="Keep" source="https://support.microsoft.com/en-us/onedrive/store-your-work-files-on-onedrive">
+    OneDrive synchronise tes fichiers. Un démarrage manuel peut retarder la sauvegarde et la synchronisation des dossiers.
+  </product>
+  <product name="Opera" file="opera.exe" signer="Opera Norway AS" category="Web" advice="Choose" source="https://www.opera.com/gx">
+    Le navigateur Opera peut être ouvert manuellement. Ta session de navigation attendra son lancement.
+  </product>
+  <product name="Overwolf" file="Overwolf.exe" signer="Overwolf Ltd|Overwolf Ltd." category="Jeux" advice="Choose" source="https://www.overwolf.com/">
+    Les extensions et superpositions de jeu peuvent rester inactives avant le démarrage de cet outil.
+  </product>
+  <product name="Parsec" file="parsecd.exe" signer="Parsec Cloud, Inc.|Unity Technologies SF" category="Accès distant" advice="Choose" source="https://parsec.app/">
+    Cette application permet des sessions à distance. Vérifie si tu utilises ce PC comme hôte.
+  </product>
+  <product name="Postman" file="Postman.exe" signer="Postman, Inc." category="Développement" advice="Choose" source="https://www.postman.com/downloads/">
+    Cet outil de test d’API peut attendre une session de développement.
+  </product>
+  <product name="PowerToys" file="PowerToys.exe" signer="Microsoft Corporation" category="Utilitaires" advice="Choose" source="https://learn.microsoft.com/windows/powertoys/">
+    Les raccourcis et outils PowerToys peuvent rester indisponibles jusqu’au lancement manuel.
+  </product>
+  <product name="Proton VPN" file="ProtonVPN.exe" signer="Proton AG|Proton Technologies AG" category="Réseau" advice="Keep" source="https://protonvpn.com/download-windows">
+    Le VPN peut être nécessaire dès la connexion. Vérifie le profil de protection avant tout changement.
+  </product>
+  <product name="qBittorrent" file="qbittorrent.exe" signer="The qBittorrent project|qBittorrent" category="Transferts" advice="Choose" source="https://www.qbittorrent.org/">
+    Ce client de partage reprend les téléchargements et l’envoi de données à son ouverture.
+  </product>
+  <product name="Razer Axon" file="RazerAxon.exe" signer="Razer USA Ltd." category="Périphériques" advice="Choose" source="https://www.razer.com/software/axon">
+    Razer Axon personnalise le bureau. Sans lancement automatique, les fonds animés peuvent rester inactifs.
+  </product>
+  <product name="Razer Synapse" file="RazerAppEngine.exe" signer="Razer USA Ltd." category="Périphériques" advice="Choose" source="https://www.razer.com/synapse-4">
+    Certains profils et macros de tes périphériques Razer peuvent nécessiter l’ouverture de Synapse.
+  </product>
+  <product name="Riot Client" file="RiotClientServices.exe" signer="Riot Games, Inc." category="Jeux" advice="Choose" source="https://support.riotgames.com/en-us/riot/client/riot-client-faq">
+    Ouvre le client Riot avec ton jeu. Ses mises à jour peuvent attendre ce lancement. Vanguard est géré séparément.
+  </product>
+  <product name="Riot Vanguard" file="vgtray.exe" signer="Riot Games, Inc." category="Jeux" advice="Keep" source="https://support.riotgames.com/en-us/riot/performance/what-is-vanguard">
+    Cette icône indique l’état de Riot Vanguard, utilisé par certains jeux. Laisse la gestion de Vanguard à Riot.
+  </product>
+  <product name="Rockstar Games Launcher" file="Launcher.exe" signer="Rockstar Games, Inc.|Rockstar Games, Inc" category="Jeux" advice="Choose" suffix="\Rockstar Games\Launcher\Launcher.exe" source="https://support.rockstargames.com/articles/4extB4aITvMKdDEZzsFAwE/rockstar-games-launcher-download">
+    Ce lanceur donne accès à tes jeux Rockstar. Les mises à jour peuvent attendre son ouverture.
+  </product>
+  <product name="Sécurité Windows" file="SecurityHealthSystray.exe" signer="Microsoft Corporation|Microsoft Windows" category="Sécurité" advice="Keep" source="https://support.microsoft.com/fr-fr/windows/security/windows-security/protection-history-in-the-windows-security-app">
+    L’icône de Sécurité Windows permet de suivre les alertes de protection. Conserve cet indicateur.
+  </product>
+  <product name="ShareX" file="ShareX.exe" signer="ShareX Team" category="Utilitaires" advice="Choose" source="https://getsharex.com/">
+    Les raccourcis de capture et les actions automatiques nécessitent que ShareX soit lancé.
+  </product>
+  <product name="Signal" file="Signal.exe" signer="Signal Messenger, LLC" category="Communication" advice="Choose" source="https://support.signal.org/hc/en-us/articles/360007318711-Troubleshooting-Notifications">
+    Signal Desktop reçoit tes messages sur PC. Si tu le lances manuellement, tu risques de voir les notifications plus tard.
+  </product>
+  <product name="Slack" file="slack.exe" signer="Slack Technologies, LLC|Slack Technologies, Inc." category="Communication" advice="Choose" source="https://slack.com/downloads/windows">
+    Si Slack reste fermé, les messages peuvent ne pas être signalés sur ce PC avant son ouverture.
+  </product>
+  <product name="Spotify" file="Spotify.exe" signer="Spotify AB|Spotify USA Inc." category="Multimédia" advice="Choose" source="https://www.spotify.com/download/windows/">
+    Tu peux attendre le moment où tu veux écouter de la musique pour ouvrir Spotify.
+  </product>
+  <product name="Steam" file="steam.exe" signer="Valve Corp.|Valve Corporation" category="Jeux" advice="Choose" source="https://help.steampowered.com/en/faqs/view/6089-6768-F7FB-C46F">
+    Ouvre Steam quand tu veux jouer. Les téléchargements, les mises à jour et les messages pourront attendre son ouverture.
+  </product>
+  <product name="SteelSeries GG" file="SteelSeriesGG.exe" signer="SteelSeries ApS" category="Périphériques" advice="Choose" source="https://steelseries.com/gg/sonar">
+    Vérifie tes profils de périphériques et ton routage audio avant de changer ce lancement.
+  </product>
+  <product name="Stream Deck" file="StreamDeck.exe" signer="Corsair Memory, Inc." category="Périphériques" advice="Choose" source="https://help.elgato.com/hc/en-us/articles/360028232451-Elgato-Stream-Deck-Plugins">
+    Stream Deck charge les actions des touches. Garde-le si tu utilises tes raccourcis dès la connexion.
+  </product>
+  <product name="Synology Drive" file="cloud-drive-ui.exe" signer="Synology Inc." category="Synchronisation" advice="Keep" source="https://www.synology.com/en-global/dsm/feature/drive">
+    Vérifie les tâches de synchronisation et de sauvegarde avec ton NAS avant de modifier ce démarrage.
+  </product>
+  <product name="Tailscale" file="tailscale-ipn.exe" signer="Tailscale Inc." category="Réseau" advice="Keep" source="https://tailscale.com/download/windows">
+    Ce client permet de rejoindre un réseau privé. Conserve-le si tu dois accéder à tes machines dès la connexion.
+  </product>
+  <product name="TeamSpeak" file="ts3client_win64.exe" signer="TeamSpeak Systems GmbH|TeamSpeak Systems, Inc." category="Communication" advice="Choose" source="https://www.teamspeak.com/">
+    Ce client vocal peut attendre le moment où tu rejoins ton groupe.
+  </product>
+  <product name="TeamViewer" file="TeamViewer.exe" signer="TeamViewer Germany GmbH|TeamViewer GmbH" category="Accès distant" advice="Choose" source="https://www.teamviewer.com/">
+    Cet outil sert à accéder à un ordinateur à distance. Vérifie qui l’a installé et à quel usage il est destiné.
+  </product>
+  <product name="Telegram Desktop" file="Telegram.exe" signer="Telegram FZ-LLC|Telegram Desktop" category="Communication" advice="Choose" source="https://desktop.telegram.org/">
+    Garde l’ouverture de Telegram si tu attends des messages dès la connexion.
+  </product>
+  <product name="Thunderbird" file="thunderbird.exe" signer="Mozilla Corporation|MZLA Technologies Corporation" category="Communication" advice="Choose" source="https://www.thunderbird.net/">
+    Les alertes de nouveaux courriels peuvent attendre que tu ouvres Thunderbird.
+  </product>
+  <product name="Ubisoft Connect" file="UbisoftConnect.exe" signer="Ubisoft Entertainment|Ubisoft Entertainment SA" category="Jeux" advice="Choose" source="https://ubisoftconnect.com/">
+    Ouvre le lanceur avec un jeu si les messages et les mises à jour peuvent attendre.
+  </product>
+  <product name="Visual Studio Code" file="Code.exe" signer="Microsoft Corporation" category="Développement" advice="Choose" source="https://code.visualstudio.com/">
+    Cet éditeur de code peut être ouvert avec ton premier projet.
+  </product>
+  <product name="Vivaldi" file="vivaldi.exe" signer="Vivaldi Technologies AS" category="Web" advice="Choose" source="https://vivaldi.com/">
+    Le navigateur peut aussi servir de client de messagerie. Un lancement manuel peut retarder la réception de messages.
+  </product>
+  <product name="VLC" file="vlc.exe" signer="VideoLAN" category="Multimédia" advice="Choose" source="https://docs.videolan.me/vlc-user/">
+    Ce lecteur peut être lancé avec un fichier. Vérifie si tu utilises une liste de lecture automatique.
+  </product>
+  <product name="Voicemod" file="Voicemod.exe" signer="VOICEMOD, INC. SUCURSAL EN ESPAÑA|Voicemod SL" category="Multimédia" advice="Choose" source="https://support.voicemod.net/hc/en-us/articles/17192222908178-Using-Voicemod-without-microphone">
+    Voicemod fournit un micro virtuel. Garde-le si tes appels ou tes enregistrements utilisent ce micro.
+  </product>
+  <product name="Webex" file="Webex.exe" signer="Cisco Systems, Inc.|Cisco WebEx LLC" category="Communication" advice="Choose" source="https://www.webex.com/downloads.html">
+    Cette application de réunion peut attendre ton premier appel si tu ne dépends pas de ses notifications.
+  </product>
+  <product name="WireGuard" file="wireguard.exe" signer="WireGuard LLC" category="Réseau" advice="Keep" source="https://www.wireguard.com/">
+    L’interface permet de gérer les tunnels VPN. Vérifie tes accès réseau avant de modifier son démarrage.
+  </product>
+  <product name="Zoom Workplace" file="Zoom.exe" signer="Zoom Video Communications, Inc.|Zoom Communications, Inc." category="Communication" advice="Choose" source="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0064516">
+    Garde Zoom si tu attends des appels ou des rappels de réunion. Sinon, lance-le au besoin.
+  </product>
+  <product name="µTorrent" file="uTorrent.exe" signer="Rainberry Inc.|BitTorrent Inc." category="Transferts" advice="Choose" source="https://www.utorrent.com/">
+    Tu peux attendre d’avoir besoin de tes transferts pour ouvrir ce logiciel de partage.
+  </product>
+  <!-- Familles de paquets Windows. Une famille peut déclarer plusieurs tâches. -->
+  <product name="Microsoft Defender" family="Microsoft.6365217CE6EB4_8wekyb3d8bbwe" category="Sécurité" advice="Keep" source="https://www.microsoft.com/microsoft-365/microsoft-defender-for-individuals">
+    Garde l’ouverture de Microsoft Defender pour suivre les alertes de protection. Cette entrée est distincte de l’icône Sécurité Windows.
+  </product>
+  <product name="Microsoft Teams" family="MSTeams_8wekyb3d8bbwe" category="Communication" advice="Choose" source="https://www.microsoft.com/microsoft-teams/group-chat-software">
+    Teams peut recevoir tes messages et appels dès la connexion. Tu peux aussi l’ouvrir au début de ta journée de travail.
+  </product>
+  <product name="Xbox" family="Microsoft.GamingApp_8wekyb3d8bbwe" category="Jeux" advice="Choose" source="https://www.xbox.com/apps/xbox-app-on-pc">
+    Tu peux ouvrir Xbox au moment de jouer si tu n’as pas besoin de ses notifications dès la connexion.
+  </product>
+  <product name="Mobile connecté" family="Microsoft.YourPhone_8wekyb3d8bbwe" category="Synchronisation" advice="Choose" source="https://www.microsoft.com/windows/sync-across-your-devices">
+    Garde le démarrage si tu veux retrouver les messages ou appels de ton téléphone sur ce PC dès la connexion.
+  </product>
+  <product name="Appareils mobiles" family="MicrosoftWindows.CrossDevice_cw5n1h2txyewy" category="Synchronisation" advice="Choose" source="https://www.microsoft.com/windows/sync-across-your-devices">
+    Ce composant facilite les échanges avec ton téléphone. Garde son démarrage si tu relies tes appareils dès la connexion.
+  </product>
+  <product name="Compagnons Microsoft 365" family="Microsoft.M365Companions_8wekyb3d8bbwe" category="Productivité" advice="Choose" source="https://learn.microsoft.com/microsoft-365-apps/companions/overview">
+    Chaque compagnon Microsoft 365 peut se lancer indépendamment des autres. Garde ceux que tu utilises dès la connexion.
+  </product>
+  <product name="Terminal Windows" family="Microsoft.WindowsTerminal_8wekyb3d8bbwe" category="Développement" advice="Choose" source="https://learn.microsoft.com/windows/terminal/">
+    Ce réglage ouvre Terminal à la connexion. Tu peux aussi l’ouvrir à la demande.
+  </product>
+  <product name="Palette de commandes" family="Microsoft.CommandPalette_8wekyb3d8bbwe" category="Utilitaires" advice="Choose" source="https://learn.microsoft.com/windows/powertoys/command-palette/overview">
+    Garde ce lancement si tu utilises le raccourci de la palette de commandes dès la connexion.
+  </product>
+  <product name="Microsoft 365 Copilot" family="Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe" category="Productivité" advice="Choose" source="https://www.microsoft.com/microsoft-365-copilot">
+    Tu peux ouvrir cette application de travail à la demande ou la garder disponible dès la connexion.
+  </product>
+  <product name="ChatGPT" family="OpenAI.Codex_2p2nqsd0c76g0" category="Productivité" advice="Choose" source="https://openai.com/chatgpt/desktop/">
+    Tu peux ouvrir ChatGPT à la demande. Garde son démarrage si tu utilises son raccourci dès la connexion.
+  </product>
+</knowledge>

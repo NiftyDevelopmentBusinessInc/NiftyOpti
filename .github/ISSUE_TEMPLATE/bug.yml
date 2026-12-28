@@ -1,0 +1,29 @@
+name: Signaler un bogue
+description: Décrire un problème reproductible dans NiftyOpti.
+title: "[Bogue] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pour une faille possible, utilise le signalement privé décrit dans SECURITY.md.
+        Retire les chemins personnels, commandes de démarrage, identifiants et captures d’inventaire.
+  - type: input
+    id: versions
+    attributes:
+      label: Versions de NiftyOpti et de Windows
+      placeholder: NiftyOpti 1.0.0, Windows 11 x64
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Étapes pour reproduire le problème
+      description: Utilise des noms fictifs pour les comptes et les chemins.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Résultat observé et résultat attendu
+    validations:
+      required: true

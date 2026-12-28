@@ -1,0 +1,26 @@
+name: Proposer ou corriger une fiche
+description: Documenter une application ou améliorer un conseil de démarrage.
+title: "[Catalogue] "
+body:
+  - type: input
+    id: product
+    attributes:
+      label: Application et éditeur
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Nom du fichier ou famille du paquet Windows
+      description: Indique seulement le nom, sans chemin, arguments ou informations de compte.
+  - type: textarea
+    id: role
+    attributes:
+      label: Rôle et effet possible d’un lancement manuel
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Lien public vers une source de l’éditeur
+      placeholder: https://example.org/aide

@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Nifty Development Business Incorporation -->
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="data:image/png;base64,{{LOGO}}">
+<title>NiftyOpti pour Windows · Nifty Suite</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101117;color:#f6f6fe;font:16px/1.6 "Segoe UI",sans-serif}main,header,footer{width:min(1024px,90%);margin:auto}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:26px 0}.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:700;letter-spacing:-.03em}.brand span{color:#bdabff}a{color:#c6bbff;text-underline-offset:4px}a:hover{color:white}
+.hero{padding:clamp(34px,6vw,72px) 0;text-align:center;border-top:1px solid #2b2c38}
+h1{font-size:clamp(30px,4.6vw,51px);font-weight:650;letter-spacing:-.03em;line-height:1.16;margin:12px auto 16px;text-wrap:balance}
+p{color:#bdc0d0;margin:8px 0 16px}.hero p{max-width:550px;margin:0 auto 24px;font-size:17px}
+.cta{display:inline-block;background:#7452e5;color:white;border:1px solid #967aff;border-radius:9px;font-weight:600;padding:12px 21px;text-decoration:none}
+a.cta:hover{background:#8262ef}.hero small{display:block;color:#b6b5c9;margin-top:14px;font-size:14px}
+details{border-top:1px solid #30313d;padding:15px 3px}summary{cursor:pointer;font-weight:600}code{color:#c6bbff;overflow-wrap:anywhere}
+footer{padding:18px 0 28px;border-top:1px solid #30313d;font-size:13px;color:#b8b8cd}footer p{max-width:700px}
+@media(max-width:600px){header{padding:17px 0}header a{font-size:14px}.cta{font-size:15px}.hero p{font-size:16px}}
+</style>
+<header><div class="brand"><img width="46" height="46" alt="" src="data:image/png;base64,{{LOGO}}"><div>Nifty<span>Opti</span></div></div><nav>{{SOURCE}} <a href="https://niftydev.biz/">NDB ↗</a></nav></header>
+<main>
+<section class="hero">
+<h1>Un coup de main au démarrage ?</h1>
+<p>Choisis les applications qui s’ouvrent avec Windows. NiftyOpti sauvegarde tes réglages avant de les modifier. Tu peux annuler un changement ou revenir à l’état initial depuis l’historique.</p>
+{{BUTTON}}
+<small>Nifty Suite &nbsp; · &nbsp; Version {{VERSION}} &nbsp; · &nbsp; Windows x64 &nbsp; · &nbsp; GPLv3 uniquement</small>
+<small>{{SOURCEZIP}}</small>
+</section>
+<details><summary>Que peut-on restaurer ?</summary><p>Dans Historique, choisis « Revenir à l’état initial » et vérifie la liste avant de confirmer. NiftyOpti propose uniquement les réglages de démarrage qu’il a modifiés et qui correspondent encore à son dernier changement. Conserve le dossier de l’historique sur ton PC.</p></details>
+<details><summary>Comment les applications sont-elles reconnues ?</summary><p>NiftyOpti compare les fichiers et les applications Windows à son catalogue local. Un nom inconnu ne suffit pas pour conclure à un danger. Les indices à examiner sont expliqués dans chaque fiche. Les alertes de Microsoft Defender sont affichées séparément.</p></details>
+<details><summary>Vérifier le téléchargement</summary><p>Signataire attendu · {{SIGNER}}. Dans l’Explorateur, ouvre Propriétés puis Signatures numériques. Compare également l’empreinte obtenue avec <code>Get-FileHash</code> dans PowerShell.</p><code>SHA-256 · {{HASH}}</code></details>
+<details><summary>Compatibilité et limites</summary><p>Application portable pour Windows 11 ou Windows 10 version 2004 et ultérieure, en x64 avec .NET Framework 4.8. « Voir tout » affiche aussi les entrées désactivées. NiftyOpti gère les entrées classiques de ton compte et affiche les tâches de démarrage détectées pour les applications du Store. Le bouton « Windows » ouvre les paramètres pour les modifier. Les services, les pilotes et les tâches planifiées restent hors de cette liste.</p><p>NiftyOpti peut afficher les alertes actives de Microsoft Defender associées aux chemins reconnus. Une analyse antivirus complète reste nécessaire pour rechercher des menaces.</p></details>
+<details><summary>Mises à jour et confidentialité</summary><p>Tu peux demander une vérification sur niftydev.biz ou l’activer à chaque ouverture. Ce site reçoit les données habituelles d’une connexion web. Le téléchargement d’une nouvelle version demande ton accord. NiftyOpti vérifie son empreinte et son signataire.</p><p>L’historique reste dans <code>%LOCALAPPDATA%\NiftyOpti</code>. Les recherches par empreinte sur VirusTotal peuvent être publiques. Les liens externes s’ouvrent uniquement à ta demande.</p></details>
+</main>
+<footer><p>Idée et développement par Nifty Development Business Incorporation (NDB). Une IA a contribué à la conception, au code, aux tests et à la documentation.</p><a href="https://niftydev.biz/">niftydev.biz</a></footer>
+</html>
